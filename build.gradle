@@ -216,3 +216,8 @@ jar {
 }
 
 build.dependsOn sourceJar, javadocJar, deobfJar, apiJar
+
+task verifyThaumcraftAspects(type: JavaExec, dependsOn: testClasses) {
+    classpath = files("libs/Thaumcraft-api-dev.jar") + sourceSets.test.runtimeClasspath
+    main = 'growthcraft.core.integration.thaumcraft.ThaumcraftAspectsSmoke'
+}

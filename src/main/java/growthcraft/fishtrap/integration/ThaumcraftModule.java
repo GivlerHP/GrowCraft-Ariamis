@@ -26,10 +26,6 @@ package growthcraft.fishtrap.integration;
 import growthcraft.fishtrap.GrowthCraftFishTrap;
 import growthcraft.core.integration.ThaumcraftModuleBase;
 
-import thaumcraft.api.ThaumcraftApi;
-import thaumcraft.api.aspects.AspectList;
-import thaumcraft.api.aspects.Aspect;
-
 import cpw.mods.fml.common.Optional;
 
 public class ThaumcraftModule extends ThaumcraftModuleBase
@@ -43,6 +39,6 @@ public class ThaumcraftModule extends ThaumcraftModuleBase
 	@Optional.Method(modid="Thaumcraft")
 	protected void integrate()
 	{
-		ThaumcraftApi.registerObjectTag(GrowthCraftFishTrap.fishTrap.asStack(), new AspectList().add(Aspect.SLIME, 1).add(Aspect.WATER, 2).add(Aspect.VOID, 1).add(Aspect.TRAP, 2));
+        growthcraft.core.integration.thaumcraft.ThaumcraftAspects.registerFishtrap();
 	}
 }

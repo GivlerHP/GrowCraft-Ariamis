@@ -23,17 +23,10 @@
  */
 package growthcraft.rice.integration;
 
-import growthcraft.cellar.integration.ThaumcraftBoozeHelper;
-import growthcraft.core.integration.thaumcraft.AspectsHelper;
 import growthcraft.core.integration.ThaumcraftModuleBase;
 import growthcraft.rice.GrowthCraftRice;
 
-import thaumcraft.api.ThaumcraftApi;
-import thaumcraft.api.aspects.AspectList;
-import thaumcraft.api.aspects.Aspect;
-
 import cpw.mods.fml.common.Optional;
-import cpw.mods.fml.common.event.FMLInterModComms;
 
 public class ThaumcraftModule extends ThaumcraftModuleBase
 {
@@ -46,28 +39,6 @@ public class ThaumcraftModule extends ThaumcraftModuleBase
 	@Optional.Method(modid="Thaumcraft")
 	protected void integrate()
 	{
-		FMLInterModComms.sendMessage(modID, "harvestStandardCrop", GrowthCraftRice.blocks.riceBlock.asStack(1, 7));
-
-		ThaumcraftApi.registerObjectTag(GrowthCraftRice.items.rice.asStack(), new AspectList().add(Aspect.CROP, 1));
-		ThaumcraftApi.registerObjectTag(GrowthCraftRice.items.riceBall.asStack(), new AspectList().add(Aspect.ENTROPY, 1).add(Aspect.PLANT, 1).add(Aspect.CRAFT, 1).add(Aspect.HUNGER, 1));
-
-		final AspectList[] common = new AspectList[]
-		{
-			new AspectList(),
-			new AspectList().add(Aspect.FLIGHT, 1),
-			new AspectList().add(Aspect.FLIGHT, 2),
-			new AspectList().add(Aspect.FLIGHT, 1),
-			new AspectList().add(Aspect.MOTION, 2).add(Aspect.FLIGHT, 2),
-			new AspectList().add(Aspect.FLIGHT, 3).add(Aspect.POISON, 1),
-			new AspectList().add(Aspect.POISON, 2),
-		};
-
-		for (int i = 0; i < common.length; ++i)
-		{
-			final AspectList list = common[i];
-			ThaumcraftBoozeHelper.instance().registerAspectsForBottleStack(GrowthCraftRice.fluids.riceSake.asStack(1, i), list.copy());
-			ThaumcraftBoozeHelper.instance().registerAspectsForBucket(GrowthCraftRice.fluids.riceSakeBuckets[i], AspectsHelper.scaleAspects(list.copy(), 3, Aspect.FLIGHT, Aspect.MOTION));
-			ThaumcraftBoozeHelper.instance().registerAspectsForFluidBlock(GrowthCraftRice.fluids.riceSakeFluids[i], AspectsHelper.scaleAspects(list.copy(), 3, Aspect.FLIGHT, Aspect.MOTION));
-		}
+        growthcraft.core.integration.thaumcraft.ThaumcraftAspects.registerRice();
 	}
 }

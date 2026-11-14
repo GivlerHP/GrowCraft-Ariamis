@@ -25,10 +25,6 @@ package growthcraft.core.integration;
 
 import growthcraft.core.GrowthCraftCore;
 
-import thaumcraft.api.ThaumcraftApi;
-import thaumcraft.api.aspects.AspectList;
-import thaumcraft.api.aspects.Aspect;
-
 import cpw.mods.fml.common.Optional;
 
 public class ThaumcraftModule extends ThaumcraftModuleBase
@@ -42,7 +38,6 @@ public class ThaumcraftModule extends ThaumcraftModuleBase
 	@Optional.Method(modid="Thaumcraft")
 	protected void integrate()
 	{
-		ThaumcraftApi.registerObjectTag(GrowthCraftCore.items.rope.asStack(), new AspectList().add(Aspect.CRAFT, 1).add(Aspect.CLOTH, 1));
-		ThaumcraftApi.registerObjectTag(GrowthCraftCore.items.salt.asStack(), new AspectList().add(Aspect.CRYSTAL, 1));
+        growthcraft.core.integration.thaumcraft.ThaumcraftAspects.registerCore();
 	}
 }

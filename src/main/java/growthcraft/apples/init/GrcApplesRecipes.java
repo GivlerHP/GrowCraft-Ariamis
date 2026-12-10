@@ -37,7 +37,7 @@ import growthcraft.cellar.util.BoozeUtils;
 import growthcraft.core.common.GrcModuleBase;
 import growthcraft.core.GrowthCraftCore;
 
-import ru.givler.mbo.registry.PotionRegistry;
+import ru.givler.mbo.api.content.MboPotions;
 
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -99,7 +99,7 @@ public class GrcApplesRecipes extends GrcModuleBase
 			.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.045f), TickUtils.seconds(45))
 				.addPotionEntry(Potion.moveSpeed, TickUtils.seconds(195), 1)
-				.addPotionEntry(PotionRegistry.Dodge, TickUtils.seconds(120), 0)
+				.addPotionEntry(MboPotions.dodge, TickUtils.seconds(120), 0)
 				.addPotionEntry(Potion.hunger, TickUtils.seconds(30), 2);
 
 		// Intoxicated - Origin Yeast

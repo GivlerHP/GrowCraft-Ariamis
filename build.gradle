@@ -132,7 +132,7 @@ dependencies {
     //implementation "com.mod-buildcraft:buildcraft:${bc_version}:dev"
     implementation "curse.maven:buildcraft-61811:2322106"
     testImplementation "junit:junit:4.11"
-    implementation files('libs/MoreBeyondOrdinary-1.7.1-deobf.jar') //geckolib-unofficial-1.7.10-1.0.3-dev
+    implementation files('libs/MoreBeyondOrdinary-1.26.64-deobf.jar') //geckolib-unofficial-1.7.10-1.0.3-dev
     implementation files('libs/geckolib-unofficial-1.7.10-1.0.3-dev.jar')
     implementation files('libs/MF2-2.10.8.1-deobf.jar')
 }

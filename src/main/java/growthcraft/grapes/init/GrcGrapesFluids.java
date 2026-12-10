@@ -20,7 +20,7 @@ import growthcraft.core.GrowthCraftCore;
 import growthcraft.grapes.common.item.EnumGrapes;
 import growthcraft.grapes.GrowthCraftGrapes;
 
-import ru.givler.mbo.registry.PotionRegistry;
+import ru.givler.mbo.api.content.MboPotions;
 
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -97,7 +97,7 @@ public class GrcGrapesFluids extends GrcModuleBase
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.07f), TickUtils.seconds(90))
 				.addEffect(new EffectWeightedRandomList()
 						.add(5, new EffectAddPotionEffect(new SimplePotionEffectFactory(Potion.field_76444_x.id, TickUtils.minutes(2), 1)))
-						.add(5, new EffectAddPotionEffect(new SimplePotionEffectFactory(PotionRegistry.Vulnerability.id, TickUtils.seconds(120), 0))));
+						.add(5, new EffectAddPotionEffect(new SimplePotionEffectFactory(MboPotions.vulnerability.id, TickUtils.seconds(120), 0))));
 		// Redstone Dust
 		GrowthCraftCellar.boozeBuilderFactory.create(grapeWineBooze[3])
 				.tags(BoozeTag.WINE, BoozeTag.FERMENTED, BoozeTag.EXTENDED)
@@ -116,7 +116,7 @@ public class GrcGrapesFluids extends GrcModuleBase
 				.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.053f), TickUtils.seconds(90))
 				.addPotionEntry(Potion.nightVision, TickUtils.minutes(3), 0)
-				.addPotionEntry(PotionRegistry.SixthSense, TickUtils.minutes(3), 0);
+				.addPotionEntry(MboPotions.sixthSense, TickUtils.minutes(3), 0);
 
 		// Port Wine - Bayanus Yeast
 		GrowthCraftCellar.boozeBuilderFactory.create(grapeWineBooze[5])
@@ -140,7 +140,7 @@ public class GrcGrapesFluids extends GrcModuleBase
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.15f), TickUtils.seconds(90))
 				.addEffect(new EffectWeightedRandomList()
 						.add(7, new EffectAddPotionEffect(new SimplePotionEffectFactory(Potion.field_76434_w.id, TickUtils.minutes(2), 1)))
-						.add(3, new EffectAddPotionEffect(new SimplePotionEffectFactory(PotionRegistry.Curse.id, TickUtils.minutes(3), 0))));
+						.add(3, new EffectAddPotionEffect(new SimplePotionEffectFactory(MboPotions.curse.id, TickUtils.minutes(3), 0))));
 
 
 	}

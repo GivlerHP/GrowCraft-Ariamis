@@ -42,7 +42,7 @@ import growthcraft.core.common.GrcModuleBase;
 import growthcraft.core.GrowthCraftCore;
 import growthcraft.hops.GrowthCraftHops;
 
-import ru.givler.mbo.registry.PotionRegistry;
+import ru.givler.mbo.api.content.MboPotions;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.init.Items;
@@ -118,7 +118,7 @@ public class GrcHopsFluids extends GrcModuleBase
 			.fermentsFrom(fs[0], new ItemStack(Items.nether_wart), (int)(fermentTime * 0.66))
 			.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.0419f), TickUtils.seconds(45))
-				.addPotionEntry(PotionRegistry.ApplyStun, TickUtils.seconds(60), 0)
+				.addPotionEntry(MboPotions.applyStun, TickUtils.seconds(60), 0)
 				.addPotionEntry(Potion.weakness, TickUtils.seconds(20), 0);
 
 		GrowthCraftCellar.boozeBuilderFactory.create(lagerBooze[2])
@@ -127,7 +127,7 @@ public class GrcHopsFluids extends GrcModuleBase
 			.fermentsFrom(fs[3], new OreItemStacks("dustGlowstone"), fermentTime)
 			.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.0419f), TickUtils.seconds(45))
-				.addPotionEntry(PotionRegistry.ApplyStun, TickUtils.seconds(60), 0)
+				.addPotionEntry(MboPotions.applyStun, TickUtils.seconds(60), 0)
 				.addPotionEntry(Potion.weakness, TickUtils.seconds(20), 0);
 
 		GrowthCraftCellar.boozeBuilderFactory.create(lagerBooze[3])
@@ -136,7 +136,7 @@ public class GrcHopsFluids extends GrcModuleBase
 			.fermentsFrom(fs[2], new OreItemStacks("dustRedstone"), fermentTime)
 			.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.0419f), TickUtils.seconds(45))
-				.addPotionEntry(PotionRegistry.ApplyStun, TickUtils.seconds(60), 0)
+				.addPotionEntry(MboPotions.applyStun, TickUtils.seconds(60), 0)
 				.addPotionEntry(Potion.weakness, TickUtils.seconds(10), 0)
 				.addPotionEntry(Potion.moveSlowdown, TickUtils.seconds(30), 0);
 
@@ -146,7 +146,7 @@ public class GrcHopsFluids extends GrcModuleBase
 			.fermentsFrom(fs[3], new OreItemStacks("yeastEthereal"), fermentTime)
 			.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.0419f), TickUtils.seconds(45))
-				.addPotionEntry(PotionRegistry.ApplyStun, TickUtils.seconds(60), 0)
+				.addPotionEntry(MboPotions.applyStun, TickUtils.seconds(60), 0)
 				.addPotionEntry(Potion.weakness, TickUtils.seconds(10), 0)
 				.addPotionEntry(Potion.moveSlowdown, TickUtils.seconds(30), 0);
 
@@ -157,7 +157,7 @@ public class GrcHopsFluids extends GrcModuleBase
 			.getEffect()
 				.setTipsy(BoozeUtils.alcoholToTipsy(0.091f), TickUtils.seconds(45))
 				.addEffect(new EffectWeightedRandomList()
-					.add(7, new EffectAddPotionEffect(new SimplePotionEffectFactory(PotionRegistry.ApplyStun.id, TickUtils.seconds(120), 1)))
+					.add(7, new EffectAddPotionEffect(new SimplePotionEffectFactory(MboPotions.applyStun.id, TickUtils.seconds(120), 1)))
 					.add(3, new EffectAddPotionEffect(new SimplePotionEffectFactory(Potion.weakness.id, TickUtils.seconds(120), 1))))
 				.addEffect(new EffectWeightedRandomList()
 					.add(7, new EffectAddPotionEffect(new SimplePotionEffectFactory(Potion.moveSpeed.id, TickUtils.seconds(120), 1)))

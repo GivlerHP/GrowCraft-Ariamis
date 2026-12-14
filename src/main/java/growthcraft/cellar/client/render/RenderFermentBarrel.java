@@ -23,10 +23,14 @@ public class RenderFermentBarrel implements ISimpleBlockRenderingHandler {
         try {
             r.uvRotateEast=r.uvRotateWest=r.uvRotateNorth=r.uvRotateSouth=r.uvRotateTop=r.uvRotateBottom=0;
             int meta=world.getBlockMetadata(x,y,z);
-            if(meta==2) { r.uvRotateNorth=3;r.uvRotateTop=2;r.uvRotateBottom=1; }
-            else if(meta==3) { r.uvRotateSouth=3;r.uvRotateTop=1;r.uvRotateBottom=2; }
-            else if(meta==4) { r.uvRotateWest=3;r.uvRotateTop=3;r.uvRotateBottom=3; }
-            else if(meta==5) { r.uvRotateEast=3; }
+            // Match vanilla log UVs. In 1.7 RenderBlocks, North/South affect X faces
+            // and East/West affect Z faces. Both ends of an axis use the same hoops.
+            if (meta == 2 || meta == 3) {
+                r.uvRotateNorth = r.uvRotateSouth = 1;
+            } else if (meta == 4 || meta == 5) {
+                r.uvRotateEast = r.uvRotateWest = 1;
+                r.uvRotateTop = r.uvRotateBottom = 1;
+            }
             r.setRenderBounds(0,0,0,1,1,1);
             return r.renderStandardBlock(block,x,y,z);
         } finally {
